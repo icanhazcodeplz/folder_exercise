@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android App Folder Structure</title>
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace;
+            font-size: 14px;
+            padding: 20px;
+            margin: 0;
+        }
+        pre {
+            margin: 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+<pre>
+MyApp/
+├── README.md
+├── LICENSE
+├── build.gradle
+├── settings.gradle
+└── app/
+    ├── build.gradle
+    └── src/
+        ├── main/
+        │   ├── AndroidManifest.xml
+        │   ├── java/
+        │   │   └── com/example/myapp/
+        │   │       ├── MainActivity.java
+        │   │       ├── DetailActivity.java
+        │   │       ├── SettingsActivity.java
+        │   │       ├── adapters/
+        │   │       │   └── ItemAdapter.java
+        │   │       ├── data/
+        │   │       │   ├── DatabaseBackup.java
+        │   │       │   └── DatabaseHelper.java
+        │   │       ├── models/
+        │   │       │   └── Item.java
+        │   │       ├── network/
+        │   │       │   └── ApiClient.java
+        │   │       └── utils/
+        │   │           └── Utils.java
+        │   └── res/
+        │       ├── layout/
+        │       │   ├── activity_main.xml
+        │       │   └── activity_settings.xml
+        │       └── values/
+        │           ├── strings.xml
+        │           └── styles.xml
+        └── test/
+            └── java/
+                └── com/example/myapp/
+                    ├── MainActivityTest.java
+                    ├── DatabaseHelperTest.java
+                    └── ItemTest.java
+</pre>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android App Folder Structure - Presentation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 40px;
+            margin: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .box {
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 6px;
+            padding: 10px 20px;
+            margin: 5px;
+            font-weight: bold;
+            text-align: center;
+            min-width: 120px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .box.folder {
+            background: #fffde7;
+            border-color: #f9a825;
+        }
+        .box.file {
+            background: #e3f2fd;
+            border-color: #1976d2;
+            font-weight: normal;
+            font-size: 12px;
+            min-width: 100px;
+        }
+        .children {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            position: relative;
+            padding-top: 20px;
+        }
+        .children::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #333;
+        }
+        .node > .children > .node {
+            position: relative;
+        }
+        .node > .children > .node::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #333;
+        }
+        .connector {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+        }
+        .hline {
+            position: absolute;
+            top: 0;
+            height: 2px;
+            background: #333;
+        }
+
+        /* Simplified layout */
+        .level {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .vline {
+            width: 2px;
+            height: 20px;
+            background: #333;
+        }
+        .group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 800px;
+        }
+        .section {
+            border: 1px dashed #999;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            background: rgba(255,255,255,0.5);
+        }
+        .section-title {
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Android App Folder Structure</h1>
+
+    <div class="tree">
+        <!-- Root -->
+        <div class="branch">
+            <div class="box folder">MyApp/</div>
+            <div class="vline"></div>
+        </div>
+
+        <!-- Root level files and app folder -->
+        <div class="level">
+            <div class="box file">README.md</div>
+            <div class="box file">LICENSE</div>
+            <div class="box file">build.gradle</div>
+            <div class="box file">settings.gradle</div>
+            <div class="branch">
+                <div class="box folder">app/</div>
+                <div class="vline"></div>
+            </div>
+        </div>
+
+        <!-- app contents -->
+        <div class="level">
+            <div class="box file">build.gradle</div>
+            <div class="branch">
+                <div class="box folder">src/</div>
+                <div class="vline"></div>
+            </div>
+        </div>
+
+        <!-- src contents: main and test -->
+        <div class="level">
+            <div class="section">
+                <div class="section-title">main/</div>
+                <div class="group">
+                    <div class="box file">AndroidManifest.xml</div>
+                </div>
+                <div style="display:flex; gap:20px; margin-top:15px; justify-content:center; flex-wrap:wrap;">
+                    <!-- java folder -->
+                    <div class="section">
+                        <div class="section-title">java/com/example/myapp/</div>
+                        <div class="group">
+                            <div class="box file">MainActivity.java</div>
+                            <div class="box file">DetailActivity.java</div>
+                            <div class="box file">SettingsActivity.java</div>
+                        </div>
+                        <div style="display:flex; gap:10px; margin-top:10px; justify-content:center; flex-wrap:wrap;">
+                            <div class="section">
+                                <div class="section-title">adapters/</div>
+                                <div class="box file">ItemAdapter.java</div>
+                            </div>
+                            <div class="section">
+                                <div class="section-title">data/</div>
+                                <div class="box file">DatabaseBackup.java</div>
+                                <div class="box file">DatabaseHelper.java</div>
+                            </div>
+                            <div class="section">
+                                <div class="section-title">models/</div>
+                                <div class="box file">Item.java</div>
+                            </div>
+                            <div class="section">
+                                <div class="section-title">network/</div>
+                                <div class="box file">ApiClient.java</div>
+                            </div>
+                            <div class="section">
+                                <div class="section-title">utils/</div>
+                                <div class="box file">Utils.java</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- res folder -->
+                    <div class="section">
+                        <div class="section-title">res/</div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+                            <div class="section">
+                                <div class="section-title">layout/</div>
+                                <div class="box file">activity_main.xml</div>
+                                <div class="box file">activity_settings.xml</div>
+                            </div>
+                            <div class="section">
+                                <div class="section-title">values/</div>
+                                <div class="box file">strings.xml</div>
+                                <div class="box file">styles.xml</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">test/java/com/example/myapp/</div>
+                <div class="group">
+                    <div class="box file">MainActivityTest.java</div>
+                    <div class="box file">DatabaseHelperTest.java</div>
+                    <div class="box file">ItemTest.java</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="margin-top:40px; text-align:center;">
+        <span style="margin-right:20px;"><span class="box folder" style="display:inline-block; padding:5px 10px; min-width:auto;">Folder</span></span>
+        <span><span class="box file" style="display:inline-block; padding:5px 10px; min-width:auto;">File</span></span>
+    </div>
+</body>
+</html>
